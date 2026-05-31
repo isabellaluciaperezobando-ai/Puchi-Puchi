@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --fondo:   #F6F1EA;
+    --crema:   #FCFAF7;
+    --verde:   #A29A6F;
+    --marron:  #B98B68;
+    --texto:   #7A604B;
+    --oscuro:  #4A3728;
+    --gris:    #C8BFB0;
+    --rosa:    #E8D5C4;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Montserrat', 'DM Sans', sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+  }
+
+  /* ── PÁGINA ── */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--crema);
+    margin: 0 auto 2mm;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ══ PORTADA ══ */
+  .portada {
+    background: var(--fondo);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20mm;
+    text-align: center;
+    min-height: 297mm;
+  }
+  .portada-linea { width: 60px; height: 2px; background: var(--verde); margin: 6mm auto; }
+  .portada-logo-circle {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: var(--verde);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 8mm;
+    box-shadow: 0 8px 30px rgba(162,154,111,0.25);
+  }
+  .portada-logo-circle span { font-size: 42px; }
+  .portada h1 { font-size: 36pt; font-weight: 700; color: var(--oscuro); letter-spacing: 6px; text-transform: uppercase; }
+  .portada h2 { font-size: 11pt; font-weight: 300; color: var(--verde); letter-spacing: 4px; text-transform: uppercase; margin-top: 3mm; }
+  .portada-eslogan { font-size: 10pt; color: var(--gris); margin-top: 5mm; font-style: italic; font-weight: 300; }
+  .portada-img-box {
+    width: 100%; height: 80mm;
+    background: linear-gradient(135deg, #E8DDD0 0%, #D4C8B8 100%);
+    border-radius: 8px;
+    margin: 10mm 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9pt; color: var(--gris); letter-spacing: 2px;
+  }
+  .portada-footer { font-size: 8pt; color: var(--gris); letter-spacing: 2px; text-transform: uppercase; margin-top: 6mm; }
+
+  /* ══ SOBRE NOSOTROS ══ */
+  .sobre { padding: 18mm 16mm; min-height: 297mm; }
+  .seccion-tag {
+    font-size: 7pt; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--verde); font-weight: 600; margin-bottom: 3mm;
+  }
+  .seccion-titulo {
+    font-size: 22pt; font-weight: 700; color: var(--oscuro);
+    line-height: 1.2; margin-bottom: 6mm;
+  }
+  .seccion-linea { width: 40px; height: 2px; background: var(--marron); margin-bottom: 7mm; }
+  .sobre-texto { font-size: 10pt; line-height: 1.8; color: var(--texto); font-weight: 300; max-width: 160mm; }
+  .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 10mm; }
+  .sobre-card {
+    background: var(--fondo); border-radius: 8px; padding: 6mm;
+    border-left: 3px solid var(--verde);
+  }
+  .sobre-card-icon { font-size: 18pt; margin-bottom: 2mm; }
+  .sobre-card-titulo { font-size: 9pt; font-weight: 600; color: var(--oscuro); margin-bottom: 1mm; }
+  .sobre-card-desc { font-size: 8pt; color: var(--texto); font-weight: 300; line-height: 1.5; }
+
+  /* ══ ÍNDICE ══ */
+  .indice { padding: 18mm 16mm; min-height: 297mm; }
+  .indice-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 4mm 0; border-bottom: 1px solid #EDE8E0;
+  }
+  .indice-num { font-size: 8pt; color: var(--verde); font-weight: 600; width: 8mm; }
+  .indice-nombre { font-size: 10pt; color: var(--oscuro); font-weight: 400; flex: 1; padding: 0 4mm; }
+  .indice-dots { flex: 1; border-bottom: 1px dotted var(--gris); margin: 0 3mm; }
+  .indice-pag { font-size: 8pt; color: var(--gris); font-weight: 300; }
+
+  /* ══ FICHA PRODUCTO ══ */
+  .ficha-page { padding: 12mm 14mm; min-height: 297mm; background: var(--crema); }
+  .ficha-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 6mm; padding-bottom: 3mm;
+    border-bottom: 1px solid #EDE8E0;
+  }
+  .ficha-marca { font-size: 7pt; letter-spacing: 3px; text-transform: uppercase; color: var(--gris); }
+  .ficha-codigo { font-size: 7pt; color: var(--gris); font-weight: 300; }
+
+  .ficha-body { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+  .ficha-fotos { display: flex; flex-direction: column; gap: 4mm; }
+  .foto-box {
+    background: linear-gradient(135deg, #EDE8E0 0%, #E0D8CC 100%);
+    border-radius: 10px;
+    height: 55mm;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8pt; color: var(--gris); letter-spacing: 1px;
+  }
+  .foto-box.tall { height: 75mm; }
+
+  .ficha-info { display: flex; flex-direction: column; gap: 3mm; }
+  .ficha-etiquetas { display: flex; gap: 2mm; flex-wrap: wrap; margin-bottom: 2mm; }
+  .etiqueta {
+    font-size: 6.5pt; padding: 1mm 3mm; border-radius: 20px;
+    font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .etq-nuevo    { background: #D4E8D0; color: #2D6A3F; }
+  .etq-vendido  { background: #FFE4B5; color: #8B5E00; }
+  .etq-premium  { background: #E8D5F0; color: #6B2E8B; }
+  .etq-limitado { background: #FFD5D5; color: #8B2020; }
+  .etq-agotado  { background: #E0E0E0; color: #555; }
+
+  .ficha-nombre { font-size: 18pt; font-weight: 700; color: var(--oscuro); line-height: 1.1; }
+  .ficha-precio { font-size: 22pt; font-weight: 700; color: var(--verde); margin: 1mm 0; }
+  .ficha-precio span { font-size: 10pt; font-weight: 300; color: var(--gris); }
+
+  .ficha-sep { height: 1px; background: #EDE8E0; margin: 2mm 0; }
+
+  .dato-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 1.5mm 0; }
+  .dato-lbl { font-size: 7.5pt; color: var(--gris); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; min-width: 28mm; }
+  .dato-val { font-size: 8pt; color: var(--oscuro); font-weight: 400; text-align: right; max-width: 55mm; line-height: 1.4; }
+
+  .colores-row { display: flex; gap: 2mm; flex-wrap: wrap; margin: 2mm 0; }
+  .color-chip {
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 1.5px solid rgba(0,0,0,0.08);
+    display: inline-block;
+  }
+
+  .suavidad-row { display: flex; gap: 1mm; margin: 1mm 0; }
+  .estrella { color: var(--marron); font-size: 10pt; }
+  .estrella-vacia { color: var(--gris); font-size: 10pt; }
+
+  .stock-badge {
+    display: inline-block; padding: 1.5mm 4mm; border-radius: 20px;
+    font-size: 7pt; font-weight: 600; margin-top: 2mm;
+  }
+  .stock-ok  { background: #D4E8D0; color: #2D6A3F; }
+  .stock-poco { background: #FFE4B5; color: #8B5E00; }
+  .stock-ago { background: #FFD5D5; color: #8B2020; }
+
+  /* ══ DOS PRODUCTOS POR PÁGINA ══ */
+  .doble-page { padding: 10mm 14mm; min-height: 297mm; background: var(--crema); }
+  .doble-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5mm; padding-bottom: 3mm; border-bottom: 1px solid #EDE8E0; }
+  .doble-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .mini-ficha { background: var(--fondo); border-radius: 10px; padding: 5mm; }
+  .mini-foto { background: linear-gradient(135deg, #EDE8E0, #E0D8CC); border-radius: 8px; height: 40mm; display: flex; align-items: center; justify-content: center; font-size: 7pt; color: var(--gris); margin-bottom: 3mm; }
+  .mini-foto2 { background: linear-gradient(135deg, #E8E0D8, #D8D0C8); border-radius: 8px; height: 38mm; display: flex; align-items: center; justify-content: center; font-size: 7pt; color: var(--gris); margin-bottom: 2mm; }
+  .mini-nombre { font-size: 11pt; font-weight: 700; color: var(--oscuro); margin-bottom: 1mm; }
+  .mini-precio { font-size: 14pt; font-weight: 700; color: var(--verde); margin-bottom: 2mm; }
+  .mini-sep { height: 1px; background: #EDE8E0; margin: 2mm 0; }
+  .mini-dato { display: flex; justify-content: space-between; padding: 1mm 0; }
+  .mini-lbl { font-size: 6.5pt; color: var(--gris); font-weight: 500; text-transform: uppercase; }
+  .mini-val { font-size: 7pt; color: var(--oscuro); text-align: right; max-width: 40mm; line-height: 1.3; }
+  .mini-colores { display: flex; gap: 2mm; flex-wrap: wrap; margin: 2mm 0; }
+
+  /* ══ DESTACADOS ══ */
+  .destacados-page { padding: 14mm 16mm; min-height: 297mm; background: var(--fondo); }
+  .dest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 8mm; }
+  .dest-card {
+    background: var(--crema); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .dest-img { height: 50mm; background: linear-gradient(135deg, #EDE8E0, #E0D8CC); display: flex; align-items: center; justify-content: center; font-size: 8pt; color: var(--gris); }
+  .dest-body { padding: 5mm; }
+  .dest-nombre { font-size: 11pt; font-weight: 700; color: var(--oscuro); }
+  .dest-precio { font-size: 14pt; font-weight: 700; color: var(--verde); }
+  .dest-stock { font-size: 7.5pt; color: var(--texto); margin-top: 1mm; }
+
+  /* ══ COLECCIONES ══ */
+  .coleccion-page { padding: 14mm 16mm; min-height: 297mm; }
+  .col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 8mm; }
+  .col-card { background: var(--fondo); border-radius: 10px; padding: 6mm; }
+  .col-titulo { font-size: 10pt; font-weight: 700; color: var(--oscuro); margin-bottom: 3mm; padding-bottom: 2mm; border-bottom: 2px solid var(--verde); }
+  .col-item { font-size: 8.5pt; color: var(--texto); padding: 1.5mm 0; border-bottom: 1px solid #EDE8E0; display: flex; align-items: center; gap: 2mm; }
+  .col-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--marron); flex-shrink: 0; }
+
+  /* ══ GALERÍA COLORES ══ */
+  .galeria-page { padding: 14mm 16mm; min-height: 297mm; }
+  .galeria-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4mm; margin-top: 8mm; }
+  .galeria-item { text-align: center; }
+  .galeria-circulo { width: 22mm; height: 22mm; border-radius: 50%; margin: 0 auto 2mm; border: 2px solid rgba(0,0,0,0.06); box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+  .galeria-nombre { font-size: 6pt; color: var(--texto); line-height: 1.3; }
+  .galeria-hex { font-size: 5.5pt; color: var(--gris); }
+
+  /* ══ SUAVIDAD ══ */
+  .suavidad-page { padding: 14mm 16mm; min-height: 297mm; }
+  .suav-categoria { margin-bottom: 8mm; }
+  .suav-cat-titulo { font-size: 11pt; font-weight: 700; color: var(--oscuro); display: flex; align-items: center; gap: 3mm; margin-bottom: 4mm; }
+  .suav-estrellas { color: var(--marron); font-size: 12pt; }
+  .suav-items { display: flex; flex-wrap: wrap; gap: 2mm; }
+  .suav-chip { background: var(--fondo); border-radius: 20px; padding: 2mm 4mm; font-size: 8pt; color: var(--texto); border: 1px solid #EDE8E0; }
+
+  /* ══ CUIDADO ══ */
+  .cuidado-page { padding: 14mm 16mm; min-height: 297mm; }
+  .cuidado-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 8mm; }
+  .cuidado-card { background: var(--fondo); border-radius: 10px; padding: 5mm; }
+  .cuidado-icon { font-size: 20pt; margin-bottom: 2mm; }
+  .cuidado-titulo { font-size: 9pt; font-weight: 700; color: var(--oscuro); margin-bottom: 2mm; }
+  .cuidado-desc { font-size: 8pt; color: var(--texto); font-weight: 300; line-height: 1.6; }
+
+  /* ══ PAGOS ══ */
+  .pagos-page { padding: 14mm 16mm; min-height: 297mm; }
+  .pagos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 8mm; }
+  .pago-card { background: var(--fondo); border-radius: 10px; padding: 5mm; }
+  .pago-icon { font-size: 18pt; margin-bottom: 2mm; }
+  .pago-titulo { font-size: 9pt; font-weight: 700; color: var(--oscuro); margin-bottom: 2mm; }
+  .pago-items { list-style: none; }
+  .pago-items li { font-size: 8pt; color: var(--texto); padding: 1mm 0; font-weight: 300; }
+  .pago-items li::before { content: "— "; color: var(--verde); }
+
+  /* ══ CONTACTO ══ */
+  .contacto-page { padding: 18mm 16mm; min-height: 297mm; text-align: center; background: var(--fondo); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .contacto-logo { width: 80px; height: 80px; border-radius: 50%; background: var(--verde); display: flex; align-items: center; justify-content: center; margin: 0 auto 8mm; }
+  .contacto-logo span { font-size: 30pt; }
+  .contacto-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin: 8mm 0; width: 100%; }
+  .contacto-card { background: var(--crema); border-radius: 10px; padding: 5mm; text-align: center; }
+  .contacto-icon { font-size: 18pt; margin-bottom: 2mm; }
+  .contacto-plat { font-size: 8pt; font-weight: 600; color: var(--oscuro); text-transform: uppercase; letter-spacing: 1px; }
+  .contacto-handle { font-size: 9pt; color: var(--verde); font-weight: 400; }
+  .qr-box { width: 35mm; height: 35mm; background: white; border-radius: 8px; margin: 4mm auto; border: 2px solid #EDE8E0; display: flex; align-items: center; justify-content: center; font-size: 7pt; color: var(--gris); }
+  .contacto-frase { font-size: 11pt; color: var(--texto); font-style: italic; font-weight: 300; margin-top: 6mm; max-width: 140mm; line-height: 1.6; }
+
+  /* ══ NÚMERO DE PÁGINA ══ */
+  .page-num { position: absolute; bottom: 8mm; right: 12mm; font-size: 7pt; color: var(--gris); letter-spacing: 1px; }
+  .page-marca { position: absolute; bottom: 8mm; left: 12mm; font-size: 7pt; color: var(--gris); letter-spacing: 2px; text-transform: uppercase; }
+
+  @media print {
+    .page { margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════ PORTADA ════════ -->
+<div class="page">
+<div class="portada">
+  <div class="portada-logo-circle"><span>🐩</span></div>
+  <div class="portada-linea"></div>
+  <h1>PUCHI PUCHI</h1>
+  <h2>Juguetes Antiestrés</h2>
+  <div class="portada-eslogan">Pequeños momentos de relajación.</div>
+  <div class="portada-img-box">FOTOGRAFÍA PRINCIPAL DEL PRODUCTO</div>
+  <div class="portada-linea"></div>
+  <div class="portada-footer">Catálogo Oficial · 2026</div>
+</div>
+</div>
+
+<!-- ════════ SOBRE NOSOTROS ════════ -->
+<div class="page">
+<div class="sobre">
+  <div class="seccion-tag">Nuestra historia</div>
+  <div class="seccion-titulo">Sobre<br>Puchi Puchi</div>
+  <div class="seccion-linea"></div>
+  <div class="sobre-texto">
+    Somos una tienda especializada en juguetes antiestrés, productos sensoriales y squishies cuidadosamente seleccionados. Cada producto es elegido con criterio de calidad, textura y diseño para ofrecerte la mejor experiencia sensorial.<br><br>
+    Creemos que los pequeños momentos de relajación importan. Por eso, cada squishy en nuestra colección ha pasado por un proceso de selección riguroso para garantizarte suavidad, durabilidad y ese feeling especial que solo Puchi Puchi ofrece.
+  </div>
+  <div class="sobre-grid">
+    <div class="sobre-card">
+      <div class="sobre-card-icon">🚚</div>
+      <div class="sobre-card-titulo">Envíos a todo Perú</div>
+      <div class="sobre-card-desc">Despachamos a cualquier ciudad del país con seguimiento de tu pedido.</div>
+    </div>
+    <div class="sobre-card">
+      <div class="sobre-card-icon">💬</div>
+      <div class="sobre-card-titulo">Atención por WhatsApp</div>
+      <div class="sobre-card-desc">Respondemos todas tus consultas de manera rápida y personalizada.</div>
+    </div>
+    <div class="sobre-card">
+      <div class="sobre-card-icon">📱</div>
+      <div class="sobre-card-titulo">Pago por Yape y Plin</div>
+      <div class="sobre-card-desc">Métodos de pago rápidos, seguros y sin comisiones adicionales.</div>
+    </div>
+    <div class="sobre-card">
+      <div class="sobre-card-icon">✨</div>
+      <div class="sobre-card-titulo">Productos seleccionados</div>
+      <div class="sobre-card-desc">Cada ítem es revisado antes de llegar a ti. Calidad garantizada.</div>
+    </div>
+  </div>
+</div>
+<div class="page-num">02</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- ════════ ÍNDICE ════════ -->
+<div class="page">
+<div class="indice">
+  <div class="seccion-tag">Contenido</div>
+  <div class="seccion-titulo">Índice</div>
+  <div class="seccion-linea"></div>
+  <div style="margin-top:5mm;">
+    <div class="indice-item"><span class="indice-num">01</span><span class="indice-nombre">Sobre Nosotros</span><span class="indice-dots"></span><span class="indice-pag">02</span></div>
+    <div class="indice-item"><span class="indice-num">02</span><span class="indice-nombre">Productos Destacados</span><span class="indice-dots"></span><span class="indice-pag">04</span></div>
+    <div class="indice-item"><span class="indice-num">03</span><span class="indice-nombre">Fichas de Productos (28 productos)</span><span class="indice-dots"></span><span class="indice-pag">05–18</span></div>
+    <div class="indice-item"><span class="indice-num">04</span><span class="indice-nombre">Colección Comida</span><span class="indice-dots"></span><span class="indice-pag">19</span></div>
+    <div class="indice-item"><span class="indice-num">05</span><span class="indice-nombre">Colección Animales</span><span class="indice-dots"></span><span class="indice-pag">19</span></div>
+    <div class="indice-item"><span class="indice-num">06</span><span class="indice-nombre">Colección Marina</span><span class="indice-dots"></span><span class="indice-pag">19</span></div>
+    <div class="indice-item"><span class="indice-num">07</span><span class="indice-nombre">Colección Premium</span><span class="indice-dots"></span><span class="indice-pag">19</span></div>
+    <div class="indice-item"><span class="indice-num">08</span><span class="indice-nombre">Clasificación por Suavidad</span><span class="indice-dots"></span><span class="indice-pag">20</span></div>
+    <div class="indice-item"><span class="indice-num">09</span><span class="indice-nombre">Galería de Colores</span><span class="indice-dots"></span><span class="indice-pag">21</span></div>
+    <div class="indice-item"><span class="indice-num">10</span><span class="indice-nombre">Cuidado de Productos</span><span class="indice-dots"></span><span class="indice-pag">22</span></div>
+    <div class="indice-item"><span class="indice-num">11</span><span class="indice-nombre">Métodos de Pago y Envíos</span><span class="indice-dots"></span><span class="indice-pag">23</span></div>
+    <div class="indice-item"><span class="indice-num">12</span><span class="indice-nombre">Contacto</span><span class="indice-dots"></span><span class="indice-pag">24</span></div>
+  </div>
+</div>
+<div class="page-num">03</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- ════════ DESTACADOS ════════ -->
+<div class="page">
+<div class="destacados-page">
+  <div class="seccion-tag">Selección especial</div>
+  <div class="seccion-titulo">Productos Destacados</div>
+  <div class="seccion-linea"></div>
+  <div class="dest-grid">
+    <div class="dest-card">
+      <div class="dest-img">📷 FOTO MOCHIS</div>
+      <div class="dest-body">
+        <div class="ficha-etiquetas"><span class="etiqueta etq-vendido">Más vendido</span></div>
+        <div class="dest-nombre">Mochis</div>
+        <div class="dest-precio">S/ 1.00</div>
+        <div class="dest-stock">Stock: 60 · 7 colores disponibles</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-img">📷 FOTO HUELLITAS</div>
+      <div class="dest-body">
+        <div class="ficha-etiquetas"><span class="etiqueta etq-vendido">Más vendido</span></div>
+        <div class="dest-nombre">Huellitas</div>
+        <div class="dest-precio">S/ 2.00</div>
+        <div class="dest-stock">Stock: 72 · 5 colores disponibles</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-img">📷 FOTO AJOLOTES BLANDOS</div>
+      <div class="dest-body">
+        <div class="ficha-etiquetas"><span class="etiqueta etq-nuevo">Nuevo</span></div>
+        <div class="dest-nombre">Ajolotes Blandos</div>
+        <div class="dest-precio">S/ 3.00</div>
+        <div class="dest-stock">Stock: 20 · 6 variantes temáticas</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-img">📷 FOTO DUMPLING SORPRESA</div>
+      <div class="dest-body">
+        <div class="ficha-etiquetas"><span class="etiqueta etq-premium">Premium</span></div>
+        <div class="dest-nombre">Dumpling Sorpresa</div>
+        <div class="dest-precio">S/ 30.00</div>
+        <div class="dest-stock">Stock: 2 · Edición limitada</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="page-num">04</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- ════════ FICHAS INDIVIDUALES ════════ -->
+
+<!-- MOCHIS -->
+<div class="page">
+<div class="ficha-page">
+  <div class="ficha-header">
+    <span class="ficha-marca">Puchi Puchi · Catálogo 2026</span>
+    <span class="ficha-codigo">PP-001</span>
+  </div>
+  <div class="ficha-body">
+    <div class="ficha-fotos">
+      <div class="foto-box tall">📷 FOTO PRINCIPAL</div>
+      <div class="foto-box">📷 DETALLE / VARIANTES</div>
+    </div>
+    <div class="ficha-info">
+      <div class="ficha-etiquetas"><span class="etiqueta etq-vendido">Más vendido</span></div>
+      <div class="ficha-nombre">Mochis</div>
+      <div class="ficha-precio">S/ 1.00 <span>/ unidad</span></div>
+      <div class="ficha-sep"></div>
+      <div class="dato-row"><span class="dato-lbl">Stock</span><span class="dato-val">60 unidades</span></div>
+      <div class="dato-row"><span class="dato-lbl">Medidas</span><span class="dato-val">2.2cm × 2.2cm</span></div>
+      <div class="dato-row"><span class="dato-lbl">Material</span><span class="dato-val">Foam PU suave</span></div>
+      <div class="dato-row"><span class="dato-lbl">Cuidados</span><span class="dato-val">Limpiar con paño húmedo suave</span></div>
+      <div class="dato-row"><span class="dato-lbl">Fecha compra</span><span class="dato-val">13/05/2026</span></div>
+      <div class="ficha-sep"></div>
+      <div class="dato-lbl" style="margin-bottom:2mm;">Suavidad</div>
+      <div class="suavidad-row"><span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span></div>
+      <div class="ficha-sep"></div>
+      <div class="dato-lbl" style="margin-bottom:2mm;">Colores disponibles</div>
+      <div class="colores-row">
+        <span class="color-chip" style="background:#EB3E8B;" title="Rosa fuerte"></span>
+        <span class="color-chip" style="background:#D962C8;" title="Morado"></span>
+        <span class="color-chip" style="background:#10A4D0;" title="Azul"></span>
+        <span class="color-chip" style="background:#97E35F;" title="Verde neón"></span>
+        <span class="color-chip" style="background:#EBC857;" title="Amarillo"></span>
+        <span class="color-chip" style="background:#F0AB22;" title="Naranja"></span>
+        <span class="color-chip" style="background:#F6F3EE; border:1.5px solid #ccc;" title="Blanco crema"></span>
+      </div>
+      <div class="dato-row"><span class="dato-lbl">Variantes</span><span class="dato-val">Rosa · Morado · Azul · Verde neón · Amarillo · Naranja · Blanco crema</span></div>
+      <div class="ficha-sep"></div>
+      <span class="stock-badge stock-ok">✅ Disponible</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">05</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- HUELLITAS + MANTEQUILLA -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header">
+    <span class="ficha-marca">Puchi Puchi · Catálogo 2026</span>
+    <span class="ficha-codigo">PP-002 / PP-003</span>
+  </div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO HUELLITAS</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-vendido">Más vendido</span></div>
+      <div class="mini-nombre">Huellitas</div>
+      <div class="mini-precio">S/ 2.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">72 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">4cm × 4cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Fecha</span><span class="mini-val">13/05/2026</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-lbl" style="margin-bottom:2mm;">Colores</div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#58B9EA;"></span>
+        <span class="color-chip" style="background:#F3B6C8;"></span>
+        <span class="color-chip" style="background:#F3DD8A;"></span>
+        <span class="color-chip" style="background:#D8C1E8;"></span>
+        <span class="color-chip" style="background:#F3F3F1; border:1px solid #ccc;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Variantes</span><span class="mini-val">Azul · Rosa · Amarillo · Lila · Transparente</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO MANTEQUILLA</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-limitado">Stock limitado</span></div>
+      <div class="mini-nombre">Mantequilla</div>
+      <div class="mini-precio">S/ 13.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">7 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">3.8cm × 14cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★☆</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Fecha</span><span class="mini-val">13/05/2026</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-lbl" style="margin-bottom:2mm;">Color</div>
+      <div class="mini-colores"><span class="color-chip" style="background:#ECDD72;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">HEX</span><span class="mini-val">#ECDD72 Amarillo mantequilla</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">06</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- MARMOTAS + CROISSANTS -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-004 / PP-005</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO MARMOTAS</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Marmotas</div>
+      <div class="mini-precio">S/ 7.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">4 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">4.8cm × 5.9cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★☆☆</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Vendidos</span><span class="mini-val">2 unidades</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#B97F57;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Marrón capibara #B97F57</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO CROISSANTS</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Croissants</div>
+      <div class="mini-precio">S/ 7.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">5 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">9.5cm × 4.7cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★☆</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Fecha</span><span class="mini-val">13/05/2026</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#E6E4B4;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Amarillo mantequilla suave #E6E4B4</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">07</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- PAN TOSTADO + AJOLOTE -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-006 / PP-007</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO PAN TOSTADO</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-limitado">Stock limitado</span></div>
+      <div class="mini-nombre">Pan Tostado</div>
+      <div class="mini-precio">S/ 14.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">1 unidad</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">7cm × 7cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★☆</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#FBF4E1; border:1px solid #ccc;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Vainilla horneada #FBF4E1</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO AJOLOTE</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Ajolote</div>
+      <div class="mini-precio">S/ 17.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">3 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">5.8cm × 14cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#ECA8B1;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Rosa ajolote #ECA8B1</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">08</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- BOLAS ADHESIVAS + BOLAS EXTRUIDAS -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-008 / PP-009</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO BOLAS ADHESIVAS</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Bolas Adhesivas</div>
+      <div class="mini-precio">S/ 4.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">3 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">4.5cm × 4.5cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★☆</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Vendidos</span><span class="mini-val">1 unidad</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#0E6CB3;"></span>
+        <span class="color-chip" style="background:#39B65F;"></span>
+        <span class="color-chip" style="background:#C63F7A;"></span>
+        <span class="color-chip" style="background:#D08F31;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Colores</span><span class="mini-val">Azul · Verde · Rosa · Caramelo</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO BOLAS EXTRUIDAS</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Bolas Extruidas</div>
+      <div class="mini-precio">S/ 13.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">2 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">6.2cm × 6.2cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#9DD881;"></span>
+        <span class="color-chip" style="background:#ECB2B1;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Colores</span><span class="mini-val">Verde pistacho · Rosa algodón</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">09</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- BOLA ALTA ESTÉTICA + CUADRADO CON FRUTA -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-010 / PP-011</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO BOLA ALTA ESTÉTICA</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-agotado">❌ Agotado</span></div>
+      <div class="mini-nombre">Bola Alta Estética</div>
+      <div class="mini-precio">S/ 20.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">0 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">4.5cm × 4.5cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#E4BBC3;"></span>
+        <span class="color-chip" style="background:#60AFAD;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Colores</span><span class="mini-val">Rosa malva · Verde agua</span></div>
+      <span class="stock-badge stock-ago" style="font-size:6.5pt; padding:1mm 3mm;">❌ Agotado</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO CUADRADO FRUTA</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Cuadrado con Fruta</div>
+      <div class="mini-precio">S/ 3.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">12 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">2.5cm × 2.5cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★☆☆</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#FFFFFF; border:1px solid #ccc;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Transparente / Blanco</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">10</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- POLLITO + CUADRADO BOLAS -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-012 / PP-013</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO POLLITO</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-limitado">Stock limitado</span></div>
+      <div class="mini-nombre">Pollito</div>
+      <div class="mini-precio">S/ 21.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">1 unidad</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">7cm × 8cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#EAE3AE;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Amarillo vainilla pastel #EAE3AE</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO CUADRADO BOLAS</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Cuadrado con Bolas</div>
+      <div class="mini-precio">S/ 15.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">5 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">4.5cm × 4.5cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★☆</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#EEB458;"></span>
+        <span class="color-chip" style="background:#7DAFDD;"></span>
+        <span class="color-chip" style="background:#C971CE;"></span>
+        <span class="color-chip" style="background:#FE9098;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Colores</span><span class="mini-val">Naranja · Azul · Lila · Rosa coral</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">11</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- TABA PATITA + BOLAS ADHESIVAS V2 -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-014 / PP-015</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO TABA PATITA</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Taba Patita m/g</div>
+      <div class="mini-precio">S/ 20.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">1 unidad</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">6cm × 7cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#AAD5B5;"></span>
+        <span class="color-chip" style="background:#7AACEA;"></span>
+        <span class="color-chip" style="background:#BBAAD7;"></span>
+        <span class="color-chip" style="background:#E6C2C6;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Colores</span><span class="mini-val">Verde · Azul · Lila · Rosa nude</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO BOLAS ADH. V2</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Bolas Adhesivas v2</div>
+      <div class="mini-precio">S/ 4.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">9 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">4.5cm × 4.5cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★☆</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#0E6CB3;"></span>
+        <span class="color-chip" style="background:#39B65F;"></span>
+        <span class="color-chip" style="background:#C63F7A;"></span>
+        <span class="color-chip" style="background:#D08F31;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Colores</span><span class="mini-val">Azul · Verde · Rosa · Caramelo</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">12</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- SANDÍA + TABA FRESA -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-016 / PP-017</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO SANDÍA</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Sandía</div>
+      <div class="mini-precio">S/ 5.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">13 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">7cm × 7cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★☆</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#FD5D68;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Rojo sandía vibrante #FD5D68</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO TABA FRESA</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Taba Fresa</div>
+      <div class="mini-precio">S/ 20.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">1 unidad</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">6.5cm × 6.5cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#F8E6DD;"></span>
+        <span class="color-chip" style="background:#FAB0BB;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Colores</span><span class="mini-val">Crema durazno · Rosa algodón</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">13</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- MINI DUMPLINGS + PIÑA -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-018 / PP-019</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO MINI DUMPLINGS</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Mini Dumplings</div>
+      <div class="mini-precio">S/ 3.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">6 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">3.5cm × 3.5cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#89DBEF;"></span>
+        <span class="color-chip" style="background:#F9B80B;"></span>
+        <span class="color-chip" style="background:#F5B8C7;"></span>
+        <span class="color-chip" style="background:#D598CC;"></span>
+        <span class="color-chip" style="background:#EDF78C;"></span>
+        <span class="color-chip" style="background:#E7E4DE; border:1px solid #ccc;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Colores</span><span class="mini-val">Celeste · Amarillo · Rosa · Lila · Verde · Blanco</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO PIÑA</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Piña</div>
+      <div class="mini-precio">S/ 12.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">1 unidad</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">7.4cm × 4.7cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★☆</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#E6ED83;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Amarillo lima pastel #E6ED83</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">14</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- ESTRELLA BURBUJAS + AJOLOTES BLANDOS -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-020 / PP-021</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO ESTRELLA BURBUJAS</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-nuevo">Nuevo</span></div>
+      <div class="mini-nombre">Estrella de Burbujas</div>
+      <div class="mini-precio">S/ 12.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">1 unidad</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">7cm × 7cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#F0F0F0; border:1px solid #ccc;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Transparente</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO AJOLOTES BLANDOS</div>
+      <div class="mini-foto2">📷 6 VARIANTES</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-nuevo">Nuevo</span><span class="etiqueta etq-vendido">Popular</span></div>
+      <div class="mini-nombre">Ajolotes Blandos</div>
+      <div class="mini-precio">S/ 3.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">20 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">6cm × 4.5cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#F1B7C9;"></span>
+        <span class="color-chip" style="background:#E5B35A;"></span>
+        <span class="color-chip" style="background:#BFD97A;"></span>
+        <span class="color-chip" style="background:#E7C6F2;"></span>
+        <span class="color-chip" style="background:#A9DDF0;"></span>
+        <span class="color-chip" style="background:#F3D84C;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Variantes</span><span class="mini-val">Rosa · Hamburguesa · Helado · Bubble Tea · Paleta · Popcorn</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">15</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- AJOLOTE PREMIUM + PULPO BURBUJAS -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-022 / PP-023</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO AJOLOTE PREMIUM</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-premium">Premium</span></div>
+      <div class="mini-nombre">Ajolote Premium</div>
+      <div class="mini-precio">S/ 17.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">2 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">5.8cm × 14cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#ECA8B1;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Rosa ajolote #ECA8B1</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO PULPO BURBUJAS</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-nuevo">Nuevo</span></div>
+      <div class="mini-nombre">Pulpo de Burbujas</div>
+      <div class="mini-precio">S/ 15.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">1 unidad</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">6cm × 4cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#8B6BB1;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Lila amatista transparente #8B6BB1</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">16</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- CUADRADO MARINO + SANDÍA PREMIUM -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-024 / PP-025</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO CUADRADO MARINO</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-nuevo">Nuevo</span></div>
+      <div class="mini-nombre">Cuadrado Marino</div>
+      <div class="mini-precio">S/ 11.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">1 unidad</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">3cm × 3cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★☆</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#67E6D8;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Océano turquesa #67E6D8</span></div>
+      <span class="stock-badge stock-poco" style="font-size:6.5pt; padding:1mm 3mm;">⚠️ Poco stock</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO SANDÍA PREMIUM</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="mini-nombre">Sandía Premium</div>
+      <div class="mini-precio">S/ 5.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">10 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">7cm × 7cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★☆</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores"><span class="color-chip" style="background:#FD5D68;"></span></div>
+      <div class="mini-dato"><span class="mini-lbl">Color</span><span class="mini-val">Rojo sandía vibrante #FD5D68</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">17</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- BOLAS EXTRUIDAS PREMIUM + CUADRADO BOLAS PREMIUM -->
+<div class="page">
+<div class="doble-page">
+  <div class="doble-header"><span class="ficha-marca">Puchi Puchi · Catálogo 2026</span><span class="ficha-codigo">PP-026 / PP-027</span></div>
+  <div class="doble-grid">
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO BOLAS EXTRUIDAS PREM.</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-premium">Premium</span></div>
+      <div class="mini-nombre">Bolas Extruidas Premium</div>
+      <div class="mini-precio">S/ 13.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">4 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">6.2cm × 6.2cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★★</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#9DD881;"></span>
+        <span class="color-chip" style="background:#ECB2B1;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Colores</span><span class="mini-val">Verde pistacho · Rosa algodón</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+    <div class="mini-ficha">
+      <div class="mini-foto">📷 FOTO CUADRADO BOLAS PREM.</div>
+      <div class="mini-foto2">📷 DETALLE</div>
+      <div class="ficha-etiquetas"><span class="etiqueta etq-premium">Premium</span></div>
+      <div class="mini-nombre">Cuadrado con Bolas Premium</div>
+      <div class="mini-precio">S/ 15.00</div>
+      <div class="mini-sep"></div>
+      <div class="mini-dato"><span class="mini-lbl">Stock</span><span class="mini-val">4 unidades</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Medidas</span><span class="mini-val">4.5cm × 4.5cm</span></div>
+      <div class="mini-dato"><span class="mini-lbl">Suavidad</span><span class="mini-val">★★★★☆</span></div>
+      <div class="mini-sep"></div>
+      <div class="mini-colores">
+        <span class="color-chip" style="background:#EEB458;"></span>
+        <span class="color-chip" style="background:#7DAFDD;"></span>
+        <span class="color-chip" style="background:#C971CE;"></span>
+        <span class="color-chip" style="background:#FE9098;"></span>
+      </div>
+      <div class="mini-dato"><span class="mini-lbl">Colores</span><span class="mini-val">Naranja · Azul · Lila · Rosa coral</span></div>
+      <span class="stock-badge stock-ok" style="font-size:6.5pt; padding:1mm 3mm;">✅ Disponible</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">18</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- DUMPLING SORPRESA — PÁGINA COMPLETA PREMIUM -->
+<div class="page">
+<div class="ficha-page">
+  <div class="ficha-header">
+    <span class="ficha-marca">Puchi Puchi · Catálogo 2026</span>
+    <span class="ficha-codigo">PP-028</span>
+  </div>
+  <div class="ficha-body">
+    <div class="ficha-fotos">
+      <div class="foto-box tall">📷 FOTO PRINCIPAL PREMIUM</div>
+      <div class="foto-box">📷 DETALLE / VARIANTES</div>
+    </div>
+    <div class="ficha-info">
+      <div class="ficha-etiquetas"><span class="etiqueta etq-premium">Premium</span><span class="etiqueta etq-limitado">Edición limitada</span></div>
+      <div class="ficha-nombre">Dumpling<br>Sorpresa</div>
+      <div class="ficha-precio">S/ 30.00 <span>/ unidad</span></div>
+      <div class="ficha-sep"></div>
+      <div class="dato-row"><span class="dato-lbl">Stock</span><span class="dato-val">2 unidades</span></div>
+      <div class="dato-row"><span class="dato-lbl">Medidas</span><span class="dato-val">2.2cm × 2.2cm</span></div>
+      <div class="dato-row"><span class="dato-lbl">Material</span><span class="dato-val">Foam PU premium ultra suave</span></div>
+      <div class="dato-row"><span class="dato-lbl">Fecha compra</span><span class="dato-val">13/05/2026</span></div>
+      <div class="ficha-sep"></div>
+      <div class="dato-lbl" style="margin-bottom:2mm;">Suavidad</div>
+      <div class="suavidad-row"><span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span><span class="estrella">★</span></div>
+      <div class="ficha-sep"></div>
+      <div class="dato-lbl" style="margin-bottom:2mm;">Colores disponibles</div>
+      <div class="colores-row">
+        <span class="color-chip" style="background:#EB3E8B;"></span>
+        <span class="color-chip" style="background:#D962C8;"></span>
+        <span class="color-chip" style="background:#10A4D0;"></span>
+        <span class="color-chip" style="background:#97E35F;"></span>
+        <span class="color-chip" style="background:#EBC857;"></span>
+        <span class="color-chip" style="background:#F0AB22;"></span>
+        <span class="color-chip" style="background:#F6F3EE; border:1px solid #ccc;"></span>
+      </div>
+      <div class="dato-row"><span class="dato-lbl">Variantes</span><span class="dato-val">Rosa · Morado · Azul · Verde · Amarillo · Naranja · Blanco crema</span></div>
+      <div class="ficha-sep"></div>
+      <span class="stock-badge stock-poco">⚠️ Solo 2 disponibles</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">19</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- ════════ COLECCIONES ════════ -->
+<div class="page">
+<div class="coleccion-page">
+  <div class="seccion-tag">Organización</div>
+  <div class="seccion-titulo">Nuestras Colecciones</div>
+  <div class="seccion-linea"></div>
+  <div class="col-grid">
+    <div class="col-card">
+      <div class="col-titulo">🍞 Colección Comida</div>
+      <div class="col-item"><span class="col-dot"></span>Mantequilla</div>
+      <div class="col-item"><span class="col-dot"></span>Croissants</div>
+      <div class="col-item"><span class="col-dot"></span>Pan Tostado</div>
+      <div class="col-item"><span class="col-dot"></span>Mini Dumplings</div>
+      <div class="col-item"><span class="col-dot"></span>Dumpling Sorpresa</div>
+      <div class="col-item"><span class="col-dot"></span>Piña</div>
+      <div class="col-item"><span class="col-dot"></span>Sandía</div>
+      <div class="col-item"><span class="col-dot"></span>Sandía Premium</div>
+      <div class="col-item"><span class="col-dot"></span>Pollito</div>
+    </div>
+    <div class="col-card">
+      <div class="col-titulo">🐾 Colección Animales</div>
+      <div class="col-item"><span class="col-dot"></span>Mochis</div>
+      <div class="col-item"><span class="col-dot"></span>Marmotas</div>
+      <div class="col-item"><span class="col-dot"></span>Ajolote</div>
+      <div class="col-item"><span class="col-dot"></span>Ajolote Premium</div>
+      <div class="col-item"><span class="col-dot"></span>Ajolotes Blandos</div>
+      <div class="col-item"><span class="col-dot"></span>Huellitas</div>
+    </div>
+    <div class="col-card">
+      <div class="col-titulo">🌊 Colección Marina</div>
+      <div class="col-item"><span class="col-dot"></span>Pulpo de Burbujas</div>
+      <div class="col-item"><span class="col-dot"></span>Estrella de Burbujas</div>
+      <div class="col-item"><span class="col-dot"></span>Cuadrado Marino</div>
+      <div class="col-item"><span class="col-dot"></span>Bolas Adhesivas</div>
+      <div class="col-item"><span class="col-dot"></span>Bolas Adhesivas v2</div>
+    </div>
+    <div class="col-card">
+      <div class="col-titulo">✨ Colección Premium</div>
+      <div class="col-item"><span class="col-dot"></span>Dumpling Sorpresa</div>
+      <div class="col-item"><span class="col-dot"></span>Bola Alta Estética</div>
+      <div class="col-item"><span class="col-dot"></span>Pollito</div>
+      <div class="col-item"><span class="col-dot"></span>Taba Patita m/g</div>
+      <div class="col-item"><span class="col-dot"></span>Taba Fresa</div>
+      <div class="col-item"><span class="col-dot"></span>Bolas Extruidas Premium</div>
+      <div class="col-item"><span class="col-dot"></span>Cuadrado Bolas Premium</div>
+      <div class="col-item"><span class="col-dot"></span>Ajolote Premium</div>
+    </div>
+  </div>
+</div>
+<div class="page-num">20</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- ════════ SUAVIDAD ════════ -->
+<div class="page">
+<div class="suavidad-page">
+  <div class="seccion-tag">Guía sensorial</div>
+  <div class="seccion-titulo">Clasificación por Suavidad</div>
+  <div class="seccion-linea"></div>
+  <div class="suav-categoria">
+    <div class="suav-cat-titulo"><span class="suav-estrellas">★★★★★</span> Ultra suave</div>
+    <div class="suav-items">
+      <span class="suav-chip">Mochis</span><span class="suav-chip">Huellitas</span><span class="suav-chip">Ajolote</span><span class="suav-chip">Ajolote Premium</span><span class="suav-chip">Ajolotes Blandos</span><span class="suav-chip">Bolas Extruidas</span><span class="suav-chip">Bola Alta Estética</span><span class="suav-chip">Pollito</span><span class="suav-chip">Taba Fresa</span><span class="suav-chip">Mini Dumplings</span><span class="suav-chip">Estrella de Burbujas</span><span class="suav-chip">Pulpo de Burbujas</span><span class="suav-chip">Dumpling Sorpresa</span><span class="suav-chip">Bolas Extruidas Premium</span>
+    </div>
+  </div>
+  <div class="suav-categoria">
+    <div class="suav-cat-titulo"><span class="suav-estrellas">★★★★</span><span style="color:var(--gris);">☆</span> Muy suave</div>
+    <div class="suav-items">
+      <span class="suav-chip">Mantequilla</span><span class="suav-chip">Croissants</span><span class="suav-chip">Pan Tostado</span><span class="suav-chip">Bolas Adhesivas</span><span class="suav-chip">Bolas Adhesivas v2</span><span class="suav-chip">Cuadrado con Bolas</span><span class="suav-chip">Taba Patita m/g</span><span class="suav-chip">Sandía</span><span class="suav-chip">Sandía Premium</span><span class="suav-chip">Piña</span><span class="suav-chip">Cuadrado Marino</span><span class="suav-chip">Cuadrado Bolas Premium</span>
+    </div>
+  </div>
+  <div class="suav-categoria">
+    <div class="suav-cat-titulo"><span class="suav-estrellas">★★★</span><span style="color:var(--gris);">☆☆</span> Suave</div>
+    <div class="suav-items">
+      <span class="suav-chip">Marmotas</span><span class="suav-chip">Cuadrado con Fruta</span>
+    </div>
+  </div>
+</div>
+<div class="page-num">21</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- ════════ GALERÍA COLORES ════════ -->
+<div class="page">
+<div class="galeria-page">
+  <div class="seccion-tag">Paleta completa</div>
+  <div class="seccion-titulo">Galería de Colores</div>
+  <div class="seccion-linea"></div>
+  <div class="galeria-grid">
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#EB3E8B;"></div><div class="galeria-nombre">Rosa fuerte</div><div class="galeria-hex">#EB3E8B</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#D962C8;"></div><div class="galeria-nombre">Morado</div><div class="galeria-hex">#D962C8</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#10A4D0;"></div><div class="galeria-nombre">Azul</div><div class="galeria-hex">#10A4D0</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#97E35F;"></div><div class="galeria-nombre">Verde neón</div><div class="galeria-hex">#97E35F</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#EBC857;"></div><div class="galeria-nombre">Amarillo</div><div class="galeria-hex">#EBC857</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#F0AB22;"></div><div class="galeria-nombre">Naranja</div><div class="galeria-hex">#F0AB22</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#58B9EA;"></div><div class="galeria-nombre">Azul pastel</div><div class="galeria-hex">#58B9EA</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#F3B6C8;"></div><div class="galeria-nombre">Rosa pastel</div><div class="galeria-hex">#F3B6C8</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#F3DD8A;"></div><div class="galeria-nombre">Amarillo vainilla</div><div class="galeria-hex">#F3DD8A</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#D8C1E8;"></div><div class="galeria-nombre">Lila pastel</div><div class="galeria-hex">#D8C1E8</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#ECDD72;"></div><div class="galeria-nombre">Amarillo mantequilla</div><div class="galeria-hex">#ECDD72</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#B97F57;"></div><div class="galeria-nombre">Marrón capibara</div><div class="galeria-hex">#B97F57</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#E6E4B4;"></div><div class="galeria-nombre">Amarillo suave</div><div class="galeria-hex">#E6E4B4</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#ECA8B1;"></div><div class="galeria-nombre">Rosa ajolote</div><div class="galeria-hex">#ECA8B1</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#0E6CB3;"></div><div class="galeria-nombre">Azul océano</div><div class="galeria-hex">#0E6CB3</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#39B65F;"></div><div class="galeria-nombre">Verde matcha</div><div class="galeria-hex">#39B65F</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#C63F7A;"></div><div class="galeria-nombre">Rosa frambuesa</div><div class="galeria-hex">#C63F7A</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#D08F31;"></div><div class="galeria-nombre">Caramelo miel</div><div class="galeria-hex">#D08F31</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#9DD881;"></div><div class="galeria-nombre">Verde pistacho</div><div class="galeria-hex">#9DD881</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#ECB2B1;"></div><div class="galeria-nombre">Rosa algodón</div><div class="galeria-hex">#ECB2B1</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#E4BBC3;"></div><div class="galeria-nombre">Rosa malva</div><div class="galeria-hex">#E4BBC3</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#60AFAD;"></div><div class="galeria-nombre">Verde agua</div><div class="galeria-hex">#60AFAD</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#EAE3AE;"></div><div class="galeria-nombre">Amarillo vainilla pastel</div><div class="galeria-hex">#EAE3AE</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#EEB458;"></div><div class="galeria-nombre">Naranja mango</div><div class="galeria-hex">#EEB458</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#7DAFDD;"></div><div class="galeria-nombre">Azul cielo</div><div class="galeria-hex">#7DAFDD</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#C971CE;"></div><div class="galeria-nombre">Lila vibrante</div><div class="galeria-hex">#C971CE</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#FE9098;"></div><div class="galeria-nombre">Rosa coral</div><div class="galeria-hex">#FE9098</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#AAD5B5;"></div><div class="galeria-nombre">Verde menta</div><div class="galeria-hex">#AAD5B5</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#BBAAD7;"></div><div class="galeria-nombre">Lila lavanda</div><div class="galeria-hex">#BBAAD7</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#FD5D68;"></div><div class="galeria-nombre">Rojo sandía</div><div class="galeria-hex">#FD5D68</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#F8E6DD;"></div><div class="galeria-nombre">Crema durazno</div><div class="galeria-hex">#F8E6DD</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#FAB0BB;"></div><div class="galeria-nombre">Rosa algodón dulce</div><div class="galeria-hex">#FAB0BB</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#89DBEF;"></div><div class="galeria-nombre">Celeste</div><div class="galeria-hex">#89DBEF</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#F9B80B;"></div><div class="galeria-nombre">Amarillo girasol</div><div class="galeria-hex">#F9B80B</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#E6ED83;"></div><div class="galeria-nombre">Amarillo lima</div><div class="galeria-hex">#E6ED83</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#8B6BB1;"></div><div class="galeria-nombre">Lila amatista</div><div class="galeria-hex">#8B6BB1</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#67E6D8;"></div><div class="galeria-nombre">Océano turquesa</div><div class="galeria-hex">#67E6D8</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#F1B7C9;"></div><div class="galeria-nombre">Ajolote rosa</div><div class="galeria-hex">#F1B7C9</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#BFD97A;"></div><div class="galeria-nombre">Verde helado</div><div class="galeria-hex">#BFD97A</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#E7C6F2;"></div><div class="galeria-nombre">Bubble Tea</div><div class="galeria-hex">#E7C6F2</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#A9DDF0;"></div><div class="galeria-nombre">Azul paleta</div><div class="galeria-hex">#A9DDF0</div></div>
+    <div class="galeria-item"><div class="galeria-circulo" style="background:#F3D84C;"></div><div class="galeria-nombre">Amarillo popcorn</div><div class="galeria-hex">#F3D84C</div></div>
+  </div>
+</div>
+<div class="page-num">22</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- ════════ CUIDADO ════════ -->
+<div class="page">
+<div class="cuidado-page">
+  <div class="seccion-tag">Guía de mantenimiento</div>
+  <div class="seccion-titulo">Cuidado de tus Productos</div>
+  <div class="seccion-linea"></div>
+  <div class="cuidado-grid">
+    <div class="cuidado-card">
+      <div class="cuidado-icon">🧼</div>
+      <div class="cuidado-titulo">Limpieza</div>
+      <div class="cuidado-desc">Limpiar con un paño húmedo suave. No sumergir en agua. Evitar detergentes agresivos o jabones con químicos fuertes.</div>
+    </div>
+    <div class="cuidado-card">
+      <div class="cuidado-icon">☀️</div>
+      <div class="cuidado-titulo">Evitar el calor</div>
+      <div class="cuidado-desc">No exponer a luz solar directa por largos periodos. El calor excesivo puede deformar el foam y alterar los colores.</div>
+    </div>
+    <div class="cuidado-card">
+      <div class="cuidado-icon">📦</div>
+      <div class="cuidado-titulo">Almacenamiento</div>
+      <div class="cuidado-desc">Guardar en lugar seco, fresco y alejado de superficies abrasivas. Evitar objetos pesados encima para no deformar.</div>
+    </div>
+    <div class="cuidado-card">
+      <div class="cuidado-icon">✋</div>
+      <div class="cuidado-titulo">Uso responsable</div>
+      <div class="cuidado-desc">Apretar suavemente. El foam tiene memoria y vuelve a su forma, pero el uso brusco puede acelerar el desgaste.</div>
+    </div>
+    <div class="cuidado-card">
+      <div class="cuidado-icon">💧</div>
+      <div class="cuidado-titulo">Humedad</div>
+      <div class="cuidado-desc">Evitar contacto prolongado con líquidos. Si se moja, secar al aire libre en lugar sombreado y ventilado.</div>
+    </div>
+    <div class="cuidado-card">
+      <div class="cuidado-icon">⏳</div>
+      <div class="cuidado-titulo">Durabilidad</div>
+      <div class="cuidado-desc">Con cuidado adecuado, tus squishies durarán mucho tiempo. El foam de calidad mantiene su elasticidad con uso moderado.</div>
+    </div>
+  </div>
+</div>
+<div class="page-num">23</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- ════════ PAGOS Y ENVÍOS ════════ -->
+<div class="page">
+<div class="pagos-page">
+  <div class="seccion-tag">Información de compra</div>
+  <div class="seccion-titulo">Pagos y Envíos</div>
+  <div class="seccion-linea"></div>
+  <div class="pagos-grid">
+    <div class="pago-card">
+      <div class="pago-icon">📱</div>
+      <div class="pago-titulo">Métodos de Pago</div>
+      <ul class="pago-items">
+        <li>Yape</li>
+        <li>Plin</li>
+        <li>Transferencia bancaria</li>
+        <li>Pago contra entrega (Lima)</li>
+      </ul>
+    </div>
+    <div class="pago-card">
+      <div class="pago-icon">🚚</div>
+      <div class="pago-titulo">Envíos</div>
+      <ul class="pago-items">
+        <li>Envíos a todo Perú</li>
+        <li>Lima: 1 a 2 días hábiles</li>
+        <li>Provincias: 3 a 7 días hábiles</li>
+        <li>Seguimiento incluido</li>
+      </ul>
+    </div>
+    <div class="pago-card">
+      <div class="pago-icon">🔄</div>
+      <div class="pago-titulo">Cambios y Devoluciones</div>
+      <ul class="pago-items">
+        <li>Cambios en 7 días</li>
+        <li>Producto en perfectas condiciones</li>
+        <li>Con empaque original</li>
+        <li>Coordinación por WhatsApp</li>
+      </ul>
+    </div>
+    <div class="pago-card">
+      <div class="pago-icon">📦</div>
+      <div class="pago-titulo">Embalaje</div>
+      <ul class="pago-items">
+        <li>Empaque protegido</li>
+        <li>Burbuja y caja resistente</li>
+        <li>Fotos del empaque al enviar</li>
+        <li>Cuidado premium en cada pedido</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="page-num">24</div>
+<div class="page-marca">Puchi Puchi</div>
+</div>
+
+<!-- ════════ CONTACTO ════════ -->
+<div class="page">
+<div class="contacto-page">
+  <div class="contacto-logo"><span>🐩</span></div>
+  <div class="seccion-tag" style="text-align:center;">Estamos aquí para ti</div>
+  <div class="seccion-titulo" style="text-align:center; font-size:20pt;">Contáctanos</div>
+  <div class="seccion-linea"></div>
+  <div class="contacto-grid">
+    <div class="contacto-card">
+      <div class="contacto-icon">💬</div>
+      <div class="contacto-plat">WhatsApp</div>
+      <div class="contacto-handle">+51 XXX XXX XXX</div>
+    </div>
+    <div class="contacto-card">
+      <div class="contacto-icon">📸</div>
+      <div class="contacto-plat">Instagram</div>
+      <div class="contacto-handle">@puchipuchi</div>
+    </div>
+    <div class="contacto-card">
+      <div class="contacto-icon">🎵</div>
+      <div class="contacto-plat">TikTok</div>
+      <div class="contacto-handle">@puchipuchi</div>
+    </div>
+    <div class="contacto-card">
+      <div class="contacto-icon">📍</div>
+      <div class="contacto-plat">Ubicación</div>
+      <div class="contacto-handle">Lima, Perú</div>
+    </div>
+  </div>
+  <div class="qr-box">Código QR<br>aquí</div>
+  <div class="contacto-frase">"Cada squishy es un pequeño momento de calma en tu día. Gracias por elegir Puchi Puchi."</div>
+  <div style="margin-top:8mm; font-size:8pt; color:var(--gris); letter-spacing:2px; text-transform:uppercase;">Puchi Puchi · Juguetes Antiestrés · 2026</div>
+</div>
+</div>
+
+</body>
+</html>
